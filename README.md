@@ -35,7 +35,7 @@ Text: #ffffff (White)
 
 **HTML Meta Tag:**
 ```html
-<meta property="og:image" content="https://your-domain.vercel.app/api/og?title=Ternafit&description=Supporting+the+Tigrean+community+through+information,+awareness,+and+action&bgColor=%238b0000&textColor=%23ffffff" />
+<meta property="og:image" content="https://ternafit.org/api/og?title=Ternafit&description=Supporting+the+Tigrean+community+through+information,+awareness,+and+action&bgColor=%238b0000&textColor=%23ffffff" />
 ```
 
 ---
@@ -56,7 +56,7 @@ Text: #ffffff (White)
 
 **HTML Meta Tag:**
 ```html
-<meta property="og:image" content="https://your-domain.vercel.app/api/og?title=Dungo+Energy&description=Clean+energy+solutions+for+sustainable+communities&bgColor=%2300566b&textColor=%23ffffff" />
+<meta property="og:image" content="https://dungoenergy.org/api/og?title=Dungo+Energy&description=Clean+energy+solutions+for+sustainable+communities&bgColor=%2300566b&textColor=%23ffffff" />
 ```
 
 ---
@@ -77,7 +77,7 @@ Text: #f5c542 (Gold)
 
 **HTML Meta Tag:**
 ```html
-<meta property="og:image" content="https://your-domain.vercel.app/api/og?title=Aneni+Tigray&description=Raising+awareness+and+amplifying+the+voice+of+Tigray&bgColor=%23000000&textColor=%23f5c542" />
+<meta property="og:image" content="https://www.anenitigray.org/api/og?title=Aneni+Tigray&description=Raising+awareness+and+amplifying+the+voice+of+Tigray&bgColor=%23000000&textColor=%23f5c542" />
 ```
 
 ---
@@ -92,7 +92,7 @@ Text: #f5c542 (Gold)
 4. Connect your GitHub repo
 5. Deploy (zero config needed!)
 
-Your OG generator will be live at: `https://your-project.vercel.app`
+Your OG generator will be live at: `https://ads-tigray.vercel.app` (replace with your chosen deployment domain)
 
 ### Alternative: Deploy to Netlify
 
@@ -124,7 +124,7 @@ GET /api/og
 ### Example Request
 
 ```
-https://your-domain.vercel.app/api/og?title=Hello+World&description=This+is+a+test&bgColor=%23ff0000&textColor=%23ffffff
+https://ads-tigray.vercel.app/api/og?title=Hello+World&description=This+is+a+test&bgColor=%23ff0000&textColor=%23ffffff
 ```
 
 ---
@@ -168,10 +168,10 @@ Set unique OG images for different pages:
 
 ```html
 <!-- Homepage -->
-<meta property="og:image" content="https://your-domain.vercel.app/api/og?title=Home&..." />
+<meta property="og:image" content="https://dungoenergy.org/api/og?title=Home&..." />
 
 <!-- About Page -->
-<meta property="og:image" content="https://your-domain.vercel.app/api/og?title=About&..." />
+<meta property="og:image" content="https://dungoenergy.org/api/og?title=About&..." />
 ```
 
 ### WordPress Integration
@@ -183,7 +183,7 @@ function custom_og_image() {
     if (is_single()) {
         $title = get_the_title();
         $desc = get_the_excerpt();
-        $og_url = "https://your-domain.vercel.app/api/og?title=" . urlencode($title) . "&description=" . urlencode($desc) . "&bgColor=%238b0000&textColor=%23ffffff";
+        $og_url = "https://ternafit.org/api/og?title=" . urlencode($title) . "&description=" . urlencode($desc) . "&bgColor=%238b0000&textColor=%23ffffff";
         echo '<meta property="og:image" content="' . $og_url . '" />';
     }
 }
@@ -202,7 +202,7 @@ def generate_og_url(title, description, bg_color="#8b0000", text_color="#ffffff"
         'bgColor': bg_color,
         'textColor': text_color
     }
-    return f"https://your-domain.vercel.app/api/og?{urlencode(params)}"
+    return f"https://www.anenitigray.org/api/og?{urlencode(params)}"
 ```
 
 ### React/Next.js Integration
@@ -216,7 +216,7 @@ export default function Page() {
   return (
     <>
       <Head>
-        <meta property="og:image" content={`https://your-domain.vercel.app${ogImage}`} />
+        <meta property="og:image" content={`https://ads-tigray.vercel.app${ogImage}`} />
       </Head>
       {/* Page content */}
     </>

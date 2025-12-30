@@ -2,11 +2,24 @@
 
 import { useState } from 'react';
 
+const domainOptions = [
+  { label: 'ADS Tigray (Vercel)', value: 'ads-tigray.vercel.app' },
+  { label: 'AneniTigray.org', value: 'www.anenitigray.org' },
+  { label: 'DungoEnergy.org', value: 'dungoenergy.org' },
+  { label: 'Dungo Energy (Vercel)', value: 'dungo-energy.vercel.app' },
+  { label: 'Dungo Energy Deployment', value: 'dungo-energy-42s4tqk9w-yoseph-berhanes-projects.vercel.app' },
+  { label: 'Ternafit.org', value: 'ternafit.org' },
+  { label: 'Ternafit Pages', value: 'ternafit-website.pages.dev' },
+  { label: 'Ternafit Deployment', value: '53f4e91b.ternafit-website.pages.dev' },
+  { label: 'AneniTigray Deployment', value: 'ads-tigray-lrs0zt8zw-yoseph-berhanes-projects.vercel.app' },
+];
+
 export default function Home() {
   const [title, setTitle] = useState('Ternafit');
   const [description, setDescription] = useState('Supporting the Tigrean community through information, awareness, and action');
   const [bgColor, setBgColor] = useState('#8b0000');
   const [textColor, setTextColor] = useState('#ffffff');
+  const [domain, setDomain] = useState(domainOptions[0]?.value ?? '');
   const [imageUrl, setImageUrl] = useState('');
 
   const generateImage = () => {
@@ -85,6 +98,23 @@ export default function Home() {
               </div>
             </div>
 
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Deployment Domain (used in preview link)
+              </label>
+              <select
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition"
+              >
+                {domainOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label} ({option.value})
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               onClick={generateImage}
               className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:shadow-lg transform hover:-translate-y-1 transition-all"
@@ -154,20 +184,20 @@ export default function Home() {
                 
                 <div className="bg-gray-100 p-4 rounded-lg">
                   <p className="text-xs font-semibold text-gray-600 mb-2">Generated URL:</p>
-                  <code className="text-xs text-gray-800 break-all block">{imageUrl}</code>
+                  <code className="text-xs text-gray-800 break-all block">{domain ? `https://${domain}${imageUrl}` : imageUrl}</code>
                 </div>
 
                 <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
                   <p className="text-sm font-semibold text-gray-700 mb-2">💡 Usage in HTML:</p>
                   <code className="text-xs text-gray-800 block whitespace-pre-wrap">
-                    {`<meta property="og:image" content="https://your-domain.vercel.app${imageUrl}" />`}
+                    {`<meta property="og:image" content="https://${domain}${imageUrl}" />`}
                   </code>
                 </div>
               </>
             ) : (
               <div className="border-4 border-dashed border-gray-300 rounded-lg h-64 flex items-center justify-center text-gray-400">
                 <div className="text-center">
-                  <p className="text-lg mb-2">👆 Click "Generate Image" to preview</p>
+                  <p className="text-lg mb-2">👆 Click &quot;Generate Image&quot; to preview</p>
                   <p className="text-sm">Customize the options on the left first</p>
                 </div>
               </div>
@@ -248,7 +278,7 @@ export default function Home() {
             <ul className="space-y-2 text-sm text-gray-700">
               <li>✅ <strong>URL Encoding:</strong> Always encode special characters (spaces → +, # → %23)</li>
               <li>✅ <strong>Per-Page OGs:</strong> Set unique OG images for each page, not just homepage</li>
-              <li>❌ <strong>Keep it Simple:</strong> OG images are glanced at for ~1.5 seconds - don't overload text</li>
+              <li>❌ <strong>Keep it Simple:</strong> OG images are glanced at for ~1.5 seconds - don&apos;t overload text</li>
               <li>✅ <strong>Contrast Matters:</strong> High contrast = readable thumbnails on all platforms</li>
               <li>✅ <strong>Cache Busting:</strong> Add ?v=2 to URL if you need to force social media to refresh</li>
             </ul>
