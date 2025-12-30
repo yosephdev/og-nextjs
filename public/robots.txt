@@ -1,0 +1,4 @@
+# Allow social media crawlers to access OG images
+User-agent: *
+Allow: /api/og/*
+Allow: /
